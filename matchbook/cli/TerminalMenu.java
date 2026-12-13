@@ -57,6 +57,7 @@ public class TerminalMenu {
                 System.out.println("2. Register");
                 System.out.println("3. Reset Password");
                 System.out.println("4. Exit");
+                System.out.println("5. Help / Instructions");
                 System.out.print("Choose: ");
 
                 int choice = readInt();
@@ -68,13 +69,56 @@ public class TerminalMenu {
                     resetPassword();
                 } else if (choice == 4) {
                     running = false;
+                } else if (choice == 5) {
+                    showMainMenuHelp();
                 } else if (!inputClosed) {
-                    System.out.println("Invalid choice. Enter a number from 1 to 4.");
+                    System.out.println("Invalid choice. Enter a number from 1 to 5.");
                 }
             }
         } finally {
             stopAutomatedTraders();
         }
+    }
+
+    private void showMainMenuHelp() {
+        System.out.println();
+        System.out.println("======================================");
+        System.out.println("          MATCHBOOK HELP");
+        System.out.println("======================================");
+        System.out.println("1. Login - Sign in with your username and password.");
+        System.out.println("2. Register - Create a new MatchBook account.");
+        System.out.println("3. Reset Password - Recover access using your registered details and recovery answer.");
+        System.out.println("4. Exit - Close the application.");
+        System.out.println("5. Help / Instructions - Display this help information.");
+        System.out.println();
+        System.out.println("After registering, choose Login to access the trading menu.");
+        System.out.println("======================================");
+    }
+
+    private void showUserMenuHelp() {
+        System.out.println();
+        System.out.println("======================================");
+        System.out.println("          MATCHBOOK HELP");
+        System.out.println("======================================");
+        System.out.println("1. Place limit order - Submit a BUY or SELL order for the selected stock.");
+        System.out.println("2. Cancel my open order - Cancel one of your orders that is still open.");
+        System.out.println("3. View order book - See the current BUY and SELL orders.");
+        System.out.println("4. View my orders - See the orders you have submitted.");
+        System.out.println("5. View my trade history - See your completed trades.");
+        System.out.println("6. Start automated traders - Start the trading bots.");
+        System.out.println("7. Stop automated traders - Stop the trading bots.");
+        System.out.println("8. Import orders from CSV - Read orders from a CSV file for the selected stock.");
+        System.out.println("9. Export all trades to CSV - Save trade records to data/trades_export.csv.");
+        System.out.println("10. View trade analytics - Display statistics calculated from trades.");
+        System.out.println("11. Concurrent CSV persistence + analytics - Run CSV persistence and analytics processing concurrently.");
+        System.out.println("12. Select stock - Choose the stock for new orders and CSV imports.");
+        System.out.println("13. Logout - Return to the main menu.");
+        System.out.println("14. Clear data - Open the data-clearing options. Check the confirmation prompts carefully.");
+        System.out.println("15. Help / Instructions - Display this help information.");
+        System.out.println();
+        System.out.println("Tip: Select a stock before placing or importing orders.");
+        System.out.println("Prices are entered in rupees and quantities are entered as whole shares.");
+        System.out.println("======================================");
     }
 
     private void register() {
@@ -168,6 +212,7 @@ public class TerminalMenu {
             System.out.println("12. Select stock");
             System.out.println("13. Logout");
             System.out.println("14. Clear data");
+            System.out.println("15. Help / Instructions");
             System.out.print("Choose: ");
 
             int choice = readInt();
@@ -205,6 +250,8 @@ public class TerminalMenu {
                 if (currentUser == null) {
                     loggedIn = false;
                 }
+            } else if (choice == 15) {
+                showUserMenuHelp();
             } else {
                 System.out.println("Invalid choice.");
             }
